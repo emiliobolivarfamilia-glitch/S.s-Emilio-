@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"/>
+<meta name="apple-mobile-web-app-capable" content="yes"/>
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
+<meta name="apple-mobile-web-app-title" content="Sup. Servicio"/>
+<meta name="theme-color" content="#0f172a"/>
+<title>Superintendente de Servicio</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.2.0/umd/react.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.2.0/umd/react-dom.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/babel-standalone/7.23.2/babel.min.js"></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;}
+body{font-family:'Plus Jakarta Sans',-apple-system,sans-serif;background:#0f172a;color:#e2e8f0;}
+input,select,textarea,button{font-family:inherit;}
+:root{
+  --bg:#0f172a;--card:#1e293b;--row:#263348;--line:#334155;
+  --blue:#3b82f6;--green:#10b981;--amber:#f59e0b;--red:#ef4444;
+  --purple:#8b5cf6;--teal:#14b8a6;
+  --t1:#e2e8f0;--t2:#94a3b8;--t3:#64748b;
+}
+.sc{overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;}
+.sc::-webkit-scrollbar{display:none;}
+@keyframes up{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+@keyframes in{from{opacity:0}to{opacity:1}}
+.up{animation:up 0.25s ease forwards;}
+.in{animation:in 0.2s ease forwards;}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--blue)!important;}
+button:active{opacity:0.8;}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script type="text/babel">
+const {useState,useEffect,useRef}=React;
+const PUBS=[
+  {id:'p1',n:'Miqueas Garzón Osuna',g:'G1',r:['ANC','PR'],aux:false,salidas:[]},
+  {id:'p2',n:'Noemí Garzón Galdeano',g:'G1',r:['PR'],aux:false,salidas:[]},
+  {id:'p3',n:'Sara Garzón Galdeano',g:'G1',r:['PR'],aux:false,salidas:[]},
+  {id:'p4',n:'Alba Garzón Galdeano',g:'G1',r:['PR'],aux:false,salidas:[]},
+  {id:'p5',n:'Ángel Rodríguez',g:'G1',r:['ANC','PR'],aux:false,salidas:[]},
+  {id:'p6',n:'Balbina Rodríguez Hídalgo',g:'G1',r:[],aux:false,salidas:[]},
+  {id:'p7',n:'Adela Ayuso',g:'G1',r:[],aux:false,salidas:[]},
+  {id:'p8',n:'Angustias Terrones',g:'G1',r:[],aux:false,salidas:[]},
+  {id:'p9',n:'Rogerio Barros',g:'G1',r:[],aux:false,salidas:[]},
+  {id:'p10',n:'Elisangela Barros',g:'G1',r:[],aux:false,salidas:[]},
+  {id:'p11',n:'Lucas Felipe Barros',g:'G1',r:[],aux:false,salidas:[]},
+  {id:'p12',n:'Fernando Castillo',g:'G1',r:[],aux:false,salidas:[]},
+  {id:'p13',n:'Alva Castillo',g:'G1',r:[],aux:false,salidas:[]},
+  {id:'p14',n:'Ingrid Castillo',g:'G1',r:[],aux:false,salidas:[]},
+  {id:'p15',n:'Encarni Ceballos Martinez',g:'G1',r:['PR'],aux:false,salidas:[]},
+  {id:'p16',n:'Paqui Cortés',g:'G1',r:[],aux:false,salidas:[]},
+  {id:'p17',n:'Carmen Fernández',g:'G1',r:[],aux:false,salidas:[]},
+  {id:'p18',n:'Francisco Fernández',g:'G1',r:[],aux:false,salidas:[]},
+  {id:'p19',n:'Carmen Fernández Porras',g:'G1',r:[],aux:false,salidas:[]},
+  {id:'p20',n:'Josué Garzón',g:'G1',r:[],aux:false,salidas:[]},
+  {id:'p21',n:'Loli Garzón Heredia',g:'G1',r:['PA'],aux:false,salidas:[]},
+  {id:'p22',n:'Chari Martinez',g:'G1',r:[],aux:false,salidas:[]},
+  {id:'p23',n:'Francisco Ramírez Lobato',g:'G1',r:['PNB'],aux:false,salidas:[]},
+  {id:'p24',n:'Ana Maria Sánchez',g:'G1',r:[],aux:false,salidas:[]},
+  {id:'p25',n:'Aline Paula Souza Dário',g:'G1',r:[],aux:false,salidas:[]},
+  {id:'p26',n:'Ángel Vílchez Fernández',g:'G1',r:[],aux:false,salidas:[]},
+  {id:'p27',n:'Miriam Vílchez Sánchez',g:'G1',r:[],aux:false,salidas:[]},
+  {id:'p28',n:'Juan Vílchez Ruiz',g:'G1',r:['SM'],aux:false,salidas:[]},
+  {id:'p29',n:'Angelitas Vílchez Fernández',g:'G1',r:[],aux:false,salidas:[]},
+  {id:'p30',n:'Juan Ignacio Caraballo',g:'G2',r:['ANC'],aux:false,salidas:[]},
+  {id:'p31',n:'Elisabet Caraballo Fernández',g:'G2',r:[],aux:false,salidas:[]},
+  {id:'p107',n:'Armando Valentini',g:'G2',r:['ANC'],aux:false,salidas:[]},
+  {id:'p108',n:'Fabiola Valentini',g:'G2',r:['PR'],aux:false,salidas:[]},
+  {id:'p32',n:'Francisco Ballesteros Tojar',g:'G2',r:['ANC'],aux:false,salidas:[]},
+  {id:'p33',n:'Verónica Ballesteros Hidalgo',g:'G2',r:[],aux:false,salidas:[]},
+  {id:'p34',n:'Paquita Algar Molina',g:'G2',r:[],aux:false,salidas:[]},
+  {id:'p35',n:'Francisco Cortés',g:'G2',r:[],aux:false,salidas:[]},
+  {id:'p36',n:'Carmen Cortés',g:'G2',r:[],aux:false,salidas:[]},
+  {id:'p37',n:'Alba Fernández Campos',g:'G2',r:[],aux:false,salidas:[]},
+  {id:'p38',n:'Antonio Heredia',g:'G2',r:[],aux:false,salidas:[]},
+  {id:'p39',n:'Dolores Heredia',g:'G2',r:[],aux:false,salidas:[]},
+  {id:'p40',n:'Ramón Heredia',g:'G2',r:[],aux:false,salidas:[]},
+  {id:'p41',n:'Eusebio Martín Blanco',g:'G2',r:['SM'],aux:false,salidas:[]},
+  {id:'p42',n:'Luisa Martín Vázquez',g:'G2',r:['PR'],aux:false,salidas:[]},
+  {id:'p43',n:'Adrián Martín Vázquez',g:'G2',r:['SM','PR'],aux:false,salidas:[]},
+  {id:'p44',n:'Lorena Píccolo Morales',g:'G2',r:[],aux:false,salidas:[]},
+  {id:'p45',n:'Alejandro Sánchez Monreal',g:'G2',r:[],aux:false,salidas:[]},
+  {id:'p46',n:'Zaida Sánchez Funes',g:'G2',r:['PR'],aux:false,salidas:[]},
+  {id:'p47',n:'Gloria Tojar Sánchez',g:'G2',r:[],aux:false,salidas:[]},
+  {id:'p48',n:'Matias Vílchez Fernández',g:'G2',r:[],aux:false,salidas:[]},
+  {id:'p49',n:'Judit Vílchez González',g:'G2',r:[],aux:false,salidas:[]},
+  {id:'p50',n:'Francisco Vílchez Ruiz',g:'G2',r:[],aux:false,salidas:[]},
+  {id:'p51',n:'Amparo Vílchez Campos',g:'G2',r:[],aux:false,salidas:[]},
+  {id:'p52',n:'Jose Vílchez Ruiz',g:'G2',r:[],aux:false,salidas:[]},
+  {id:'p53',n:'Angus Vílchez Fernández',g:'G2',r:[],aux:false,salidas:[]},
+  {id:'p54',n:'Emilio Bolívar Fernández',g:'G3',r:['ANC','PR'],aux:false,salidas:[]},
+  {id:'p55',n:'Mónica Bolívar García',g:'G3',r:['PR'],aux:false,salidas:[]},
+  {id:'p56',n:'Natanael Bolívar García',g:'G3',r:['PNB'],aux:false,salidas:[]},
+  {id:'p57',n:'Pedro López Pedri',g:'G3',r:['ANC'],aux:false,salidas:[]},
+  {id:'p58',n:'Kesia López',g:'G3',r:['PR'],aux:false,salidas:[]},
+  {id:'p59',n:'David Ballesteros',g:'G3',r:[],aux:false,salidas:[]},
+  {id:'p60',n:'José Campos',g:'G3',r:[],aux:false,salidas:[]},
+  {id:'p61',n:'Esmeralda Campos',g:'G3',r:[],aux:false,salidas:[]},
+  {id:'p62',n:'Rafi Ceballos Martínez',g:'G3',r:[],aux:false,salidas:[]},
+  {id:'p63',n:'Mariela Cuadros',g:'G3',r:[],aux:false,salidas:[]},
+  {id:'p64',n:'José Entrena',g:'G3',r:['PNB'],aux:false,salidas:[]},
+  {id:'p65',n:'Otilia Fajardo',g:'G3',r:[],aux:false,salidas:[]},
+  {id:'p66',n:'Mari Fe Fernandez Hdez',g:'G3',r:['PR'],aux:false,salidas:[]},
+  {id:'p67',n:'David Fernández Lahaba',g:'G3',r:[],aux:false,salidas:[]},
+  {id:'p68',n:'Paula Fernández Pérez',g:'G3',r:[],aux:false,salidas:[]},
+  {id:'p69',n:'Jose Antonio Gutierrez',g:'G3',r:[],aux:false,salidas:[]},
+  {id:'p70',n:'Pilar Gutierrez',g:'G3',r:['PR'],aux:false,salidas:[]},
+  {id:'p71',n:'Jose Manuel Moreno Parra',g:'G3',r:['SM','PR'],aux:false,salidas:[]},
+  {id:'p72',n:'Abigail Moreno García',g:'G3',r:['PR'],aux:false,salidas:[]},
+  {id:'p73',n:'Rebeca Moreno Garcia',g:'G3',r:['PR'],aux:false,salidas:[]},
+  {id:'p74',n:'Alexia Moreno Garcia',g:'G3',r:[],aux:false,salidas:[]},
+  {id:'p75',n:'Manuel Pérez Álvarez',g:'G3',r:[],aux:false,salidas:[]},
+  {id:'p76',n:'Silvia Pérez Rojas',g:'G3',r:[],aux:false,salidas:[]},
+  {id:'p77',n:'Maria José Robles López',g:'G3',r:[],aux:false,salidas:[]},
+  {id:'p78',n:'Manolo Vílchez Ruiz',g:'G3',r:[],aux:false,salidas:[]},
+  {id:'p79',n:'Encarni Vílchez Campos',g:'G3',r:[],aux:false,salidas:[]},
+  {id:'p80',n:'Miguel Jiménez Ureña',g:'G4',r:['ANC'],aux:false,salidas:[]},
+  {id:'p81',n:'Rosana Jiménez Vázquez',g:'G4',r:['PR'],aux:false,salidas:[]},
+  {id:'p82',n:'Sergio Hidalgo Rodelas',g:'G4',r:['ANC'],aux:false,salidas:[]},
+  {id:'p83',n:'Aurora Hidalgo',g:'G4',r:[],aux:false,salidas:[]},
+  {id:'p84',n:'Aurora Hidalgo Martín',g:'G4',r:[],aux:false,salidas:[]},
+  {id:'p85',n:'Beatriz Hidalgo Martín',g:'G4',r:['PR'],aux:false,salidas:[]},
+  {id:'p86',n:'Estefania Fernández Campos',g:'G4',r:[],aux:false,salidas:[]},
+  {id:'p87',n:'Jose Gómez',g:'G4',r:[],aux:false,salidas:[]},
+  {id:'p88',n:'Consuelo Gómez Raya',g:'G4',r:[],aux:false,salidas:[]},
+  {id:'p89',n:'Maribel Jiménez Ureña',g:'G4',r:[],aux:false,salidas:[]},
+  {id:'p90',n:'Germán Juguera Lachica',g:'G4',r:[],aux:false,salidas:[]},
+  {id:'p91',n:'Mari del Mar Juguera',g:'G4',r:['PR'],aux:false,salidas:[]},
+  {id:'p92',n:'Germán Juguera Cara',g:'G4',r:[],aux:false,salidas:[]},
+  {id:'p93',n:'Pablo Juguera',g:'G4',r:[],aux:false,salidas:[]},
+  {id:'p94',n:'Jose Maldonado',g:'G4',r:['SM'],aux:false,salidas:[]},
+  {id:'p95',n:'Azahara Maldonado Gómez',g:'G4',r:[],aux:false,salidas:[]},
+  {id:'p96',n:'Miguel Martín Martínez',g:'G4',r:['PNB'],aux:false,salidas:[]},
+  {id:'p97',n:'Antonio Sánchez Alarcón',g:'G4',r:[],aux:false,salidas:[]},
+  {id:'p98',n:'Piedad Sánchez',g:'G4',r:[],aux:false,salidas:[]},
+  {id:'p99',n:'Miguel Sánchez Alarcón',g:'G4',r:[],aux:false,salidas:[]},
+  {id:'p100',n:'Francisco Sánchez Sánchez',g:'G4',r:['SM'],aux:false,salidas:[]},
+  {id:'p101',n:'Charo Vázquez Vázquez',g:'G4',r:[],aux:false,salidas:[]},
+  {id:'p102',n:'Sarai Sánchez',g:'G4',r:['PR'],aux:false,salidas:[]},
+  {id:'p103',n:'Sarai Sánchez Monreal',g:'G4',r:['PR'],aux:false,salidas:[]},
+  {id:'p104',n:'Carla Sánchez Monreal',g:'G4',r:[],aux:false,salidas:[]},
+  {id:'p105',n:'Maria Ureña Moyano',g:'G4',r:[],aux:false,salidas:[]},
+  {id:'p106',n:'Lupe Juguera Cara',g:'G4',r:[],aux:false,salidas:[]},
+];
+const GRUPOS_INIT=[
+  {id:'g1',codigo:'G1',nombre:'Grupo 1 · Miqueas',sup:'Miqueas Garzón Osuna',visita:'',tarjeta:false,necesidades:'',notas:''},
+  {id:'g2',codigo:'G2',nombre:'Grupo 2 · J.I.C',sup:'Juan Ignacio Caraballo',visita:'',tarjeta:false,necesidades:'',notas:''},
+  {id:'g3',codigo:'G3',nombre:'Grupo 3 · Emilio',sup:'Emilio Bolívar Fernández',visita:'',tarjeta:false,necesidades:'',notas:''},
+  {id:'g4',codigo:'G4',nombre:'Grupo 4 · Miguel',sup:'Miguel Jiménez Ureña',visita:'',tarjeta:false,necesidades:'',notas:''},
+];
+const FESTIVOS=[
+  {f:'2026-01-01',n:'Año Nuevo'},{f:'2026-01-06',n:'Reyes Magos'},
+  {f:'2026-04-02',n:'Jueves Santo'},{f:'2026-04-03',n:'Viernes Santo'},
+  {f:'2026-05-01',n:'Día del Trabajo'},{f:'2026-08-15',n:'Asunción'},
+  {f:'2026-10-12',n:'Hispanidad'},{f:'2026-11-01',n:'Todos los Santos'},
+  {f:'2026-12-06',n:'Constitución'},{f:'2026-12-08',n:'Inmaculada'},{f:'2026-12-25',n:'Navidad'},
+  {f:'2025-04-18',n:'Viernes Santo'},{f:'2025-05-01',n:'Día del Trabajo'},
+  {f:'2025-08-15',n:'Asunción'},{f:'2025-11-01',n:'Todos los Santos'},
+  {f:'2025-12-06',n:'Constitución'},{f:'2025-12-08',n:'Inmaculada'},{f:'2025-12-25',n:'Navidad'},
+];
+const SFG={
+  ministerio:['📘 SFG cap.5 pár.8 — Salir con cada precursor regular al menos una vez al mes','📘 SFG cap.5 pár.9 — Acompañar a ancianos y siervos al campo para animarlos','📘 SFG cap.5 pár.5 — Visitar grupos para observar y dar sugerencias prácticas'],
+  grupos:['📘 SFG cap.5 pár.10 — Revisar tarjetas de informe con cada superintendente mensualmente','📘 SFG cap.5 pár.11 — Identificar publicadores sin informe y contactarlos con ánimo','📘 SFG cap.5 pár.6 — Analizar necesidades de cada grupo con su conductor'],
+  auxiliares:['📘 SFG cap.5 pár.13 — Llevar registro mensual de auxiliares e informar al cuerpo de ancianos','📘 SFG cap.5 pár.13 — Animar a publicadores con potencial para el precursorado auxiliar'],
+};
+const uid=()=>Math.random().toString(36).slice(2,8);
+const hoy=()=>new Date().toISOString().split('T')[0];
+const MESES=['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'];
+const DIAS=['D','L','M','X','J','V','S'];
+const fd=d=>d?new Date(d+'T12:00:00').toLocaleDateString('es',{day:'2-digit',month:'short',year:'numeric'}):'—';
+const dd=d=>d?Math.floor((Date.now()-new Date(d+'T12:00:00'))/86400000):null;
+const fest=f=>FESTIVOS.find(x=>x.f===f);
+const mk=(y,m)=>`${y}-${String(m+1).padStart(2,'0')}`;
+const KEY='ss_v5';
+const load=()=>{try{const s=localStorage.getItem(KEY);if(s){const d=JSON.parse(s);if(!d.pubs||d.pubs.length<10)d.pubs=PUBS;if(!d.grupos)d.grupos=GRUPOS_INIT;if(!d.pubs.find(p=>p.id==='p107')){d.pubs.push({id:'p107',n:'Armando Valentini',g:'G2',r:['ANC'],aux:false,salidas:[]});d.pubs.push({id:'p108',n:'Fabiola Valentini',g:'G2',r:['PR'],aux:false,salidas:[]});}return d;}}catch(_){}return{pubs:PUBS,grupos:GRUPOS_INIT,eventos:[],salidas:[],estrategia:{}};};
+const save=d=>{try{localStorage.setItem(KEY,JSON.stringify(d));}catch(_){}};
+const compartir=(titulo,texto)=>{if(navigator.share){navigator.share({title:titulo,text:texto}).catch(()=>{});}else{navigator.clipboard?.writeText(texto).then(()=>alert('✅ Copiado')).catch(()=>{const w=window.open('','_blank');w.document.write('<pre style="padding:20px;font-size:13px;white-space:pre-wrap">'+texto+'</pre>');});}};
+const enviarEmail=(asunto,cuerpo)=>{window.location.href='mailto:?subject='+encodeURIComponent(asunto)+'&body='+encodeURIComponent(cuerpo);};
+const imprimirTexto=(titulo,html)=>{const w=window.open('','_blank');w.document.write('<!DOCTYPE html><html><head><meta charset="UTF-8"><title>'+titulo+'</title><style>body{font-family:Arial,sans-serif;padding:24px;max-width:700px;margin:0 auto;}h1{font-size:18px;margin-bottom:4px;}h2{font-size:14px;color:#555;border-bottom:1px solid #ccc;padding-bottom:4px;margin:16px 0 8px;}p,li{font-size:13px;margin:3px 0;}ul{padding-left:18px;}.fecha{font-size:11px;color:#888;margin-bottom:16px;}@media print{button{display:none}}</style></head><body><h1>'+titulo+'</h1><div class="fecha">'+new Date().toLocaleDateString('es',{day:'numeric',month:'long',year:'numeric'})+' · Congregación Pulianas - La Joya</div>'+html+'<br><button onclick="window.print()" style="padding:10px 20px;background:#1d4ed8;color:#fff;border:none;border-radius:6px;cursor:pointer;font-size:14px;">🖨️ Imprimir</button></body></html>');w.document.close();};
+const addCal=(titulo,fecha,hora,nota)=>{hora=hora||'09:00';nota=nota||'';const dt=fecha.replace(/-/g,'')+`T${hora.replace(':','')}00`;const ics=`BEGIN:VCALENDAR\nVERSION:2.0\nBEGIN:VEVENT\nDTSTAMP:${new Date().toISOString().replace(/[-:.]/g,'').slice(0,15)}Z\nDTSTART:${dt}\nDTEND:${dt}\nSUMMARY:${titulo}\nDESCRIPTION:${nota}\nEND:VEVENT\nEND:VCALENDAR`;const b=new Blob([ics],{type:'text/calendar'});const u=URL.createObjectURL(b);const a=document.createElement('a');a.href=u;a.download=titulo+'.ics';a.click();URL.revokeObjectURL(u);};
+const C={card:{background:'var(--card)',borderRadius:14,padding:16,marginBottom:12,border:'1px solid var(--line)'},inp:{padding:'10px 12px',border:'1.5px solid var(--line)',borderRadius:9,fontSize:14,width:'100%',background:'var(--row)',color:'var(--t1)'},sel:{padding:'10px 12px',border:'1.5px solid var(--line)',borderRadius:9,fontSize:14,width:'100%',background:'var(--row)',color:'var(--t1)'},ta:{padding:'10px 12px',border:'1.5px solid var(--line)',borderRadius:9,fontSize:14,width:'100%',background:'var(--row)',color:'var(--t1)',resize:'vertical',minHeight:72},lbl:{fontSize:11,fontWeight:700,color:'var(--t3)',marginBottom:4,display:'block',textTransform:'uppercase',letterSpacing:'0.5px'},row:{display:'flex',flexDirection:'column',gap:4},g2:{display:'grid',gridTemplateColumns:'1fr 1fr',gap:10},btn:(bg,c)=>({padding:'9px 16px',background:bg,color:c||'#fff',border:'none',borderRadius:9,fontSize:13,fontWeight:700,cursor:'pointer',whiteSpace:'nowrap'}),sm:(bg,c)=>({padding:'5px 11px',background:bg,color:c||'#fff',border:'none',borderRadius:7,fontSize:11,fontWeight:700,cursor:'pointer',whiteSpace:'nowrap'}),ghost:(c)=>({padding:'8px 14px',background:'transparent',color:c,border:'1.5px solid '+c,borderRadius:9,fontSize:13,fontWeight:600,cursor:'pointer'}),badge:(c)=>({display:'inline-block',padding:'2px 8px',borderRadius:20,fontSize:10,fontWeight:700,background:c+'22',color:c}),chip:(bg,c)=>({display:'inline-block',padding:'1px 7px',borderRadius:20,fontSize:10,fontWeight:700,background:bg,color:c}),empty:{textAlign:'center',color:'var(--t3)',padding:'24px 0',fontSize:13},al:(c)=>({background:c+'14',border:'1px solid '+c+'30',borderRadius:11,padding:'11px 14px',display:'flex',gap:10,marginBottom:8,alignItems:'flex-start'}),};
+const RC={ANC:'#f59e0b',SM:'#8b5cf6',PR:'#10b981',PA:'#14b8a6',PNB:'#64748b'};
+function Tag({r}){const c=RC[r]||'#64748b';return <span style={C.chip(c+'22',c)}>{r}</span>;}
+function Modal({title,onClose,children}){return <div style={{position:'fixed',inset:0,background:'rgba(0,0,0,0.7)',display:'flex',alignItems:'flex-end',justifyContent:'center',zIndex:500}} onClick={e=>e.target===e.currentTarget&&onClose()}><div style={{background:'#1e293b',borderRadius:'20px 20px 0 0',width:'100%',maxWidth:500,maxHeight:'90vh',overflowY:'auto',padding:20,paddingBottom:'calc(20px + env(safe-area-inset-bottom))'}} className="up"><div style={{width:36,height:4,background:'var(--line)',borderRadius:4,margin:'0 auto 16px'}}/><div style={{display:'flex',justifyContent:'space-between',alignItems:'center',marginBottom:16}}><div style={{fontSize:14,fontWeight:800,color:'var(--t1)'}}>{title}</div><button onClick={onClose} style={{background:'var(--row)',border:'none',borderRadius:8,width:28,height:28,cursor:'pointer',color:'var(--t2)',fontSize:14,display:'flex',alignItems:'center',justifyContent:'center'}}>✕</button></div>{children}</div></div>;}
+function Tip({seccion}){const [o,setO]=useState(false);const tips=SFG[seccion]||[];return <div style={{marginBottom:12}}><button onClick={()=>setO(!o)} style={{width:'100%',background:'#1e3a5f',border:'1px solid #1d4ed830',borderRadius:10,padding:'9px 14px',display:'flex',gap:8,cursor:'pointer',color:'var(--t1)',alignItems:'center'}}><span style={{fontSize:13}}>📘</span><span style={{fontSize:12,fontWeight:700,color:'#60a5fa',flex:1,textAlign:'left'}}>Guía SFG — instrucciones</span><span style={{color:'var(--t3)',fontSize:11,transform:o?'rotate(180deg)':'none',transition:'transform 0.2s'}}>▼</span></button>{o&&<div style={{background:'#0f172a',border:'1px solid #1d4ed825',borderRadius:'0 0 10px 10px',padding:'10px 14px'}} className="in">{tips.map((t,i)=><div key={i} style={{fontSize:12,color:'var(--t2)',padding:'4px 0',borderBottom:i<tips.length-1?'1px solid var(--line)':''}}>{t}</div>)}</div>}</div>;}
+function BotonesCompartir({titulo,texto,html,small}){const B=small?C.sm:C.btn;return <div style={{display:'flex',gap:6,flexWrap:'wrap'}}><button style={B('var(--blue)')} onClick={()=>compartir(titulo,texto)}>📤 Compartir</button><button style={B('#1d4ed8')} onClick={()=>enviarEmail(titulo,texto)}>📧 Email</button>{html&&<button style={B('#0e6655')} onClick={()=>imprimirTexto(titulo,html)}>🖨️ Imprimir</button></div>;}function Inicio({data,irA}){const pub=data.pubs||[];const grupos=data.grupos||[];const prSin=pub.filter(p=>p.r?.includes('PR')&&(!p.salidas?.length||dd(p.salidas[p.salidas.length-1])>30));const ancSin=pub.filter(p=>(p.r?.includes('ANC')||p.r?.includes('SM'))&&(!p.salidas?.length||dd(p.salidas[p.salidas.length-1])>45));const gSin=grupos.filter(g=>!g.visita||dd(g.visita)>30);const tarjPend=grupos.filter(g=>!g.tarjeta);const alertas=[];if(prSin.length)alertas.push({c:'var(--green)',i:'⭐',t:`${prSin.length} PR sin salida reciente`,sub:prSin.map(p=>p.n).join(', '),ir:'ministerio'});if(ancSin.length)alertas.push({c:'var(--amber)',i:'🤝',t:`${ancSin.length} ANC/SM sin salida (+45d)`,sub:ancSin.map(p=>p.n).join(', '),ir:'ministerio'});if(gSin.length)alertas.push({c:'var(--blue)',i:'👥',t:`${gSin.length} grupo(s) sin visitar (+30d)`,sub:gSin.map(g=>g.nombre).join(', '),ir:'grupos'});if(tarjPend.length)alertas.push({c:'var(--purple)',i:'📋',t:`${tarjPend.length} grupo(s) con tarjetas pendientes`,sub:'Revisar con el superintendente de grupo',ir:'grupos'});
+return <div className="in"><div style={{background:'linear-gradient(135deg,#1d4ed8,#7c3aed)',borderRadius:16,padding:18,marginBottom:14}}><div style={{fontSize:13,color:'rgba(255,255,255,0.65)',marginBottom:2}}>Congregación Pulianas · La Joya</div><div style={{fontSize:20,fontWeight:800,color:'#fff',marginBottom:14}}>Panel de control ⚙️</div><div style={{display:'grid',gridTemplateColumns:'repeat(4,1fr)',gap:8}}>{[{v:pub.length,l:'Publics'},{v:pub.filter(p=>p.r?.includes('PR')).length,l:'Precurs.'},{v:pub.filter(p=>p.aux).length,l:'Auxiliares'},{v:alertas.length,l:'Alertas',w:alertas.length>0}].map((x,i)=><div key={i} style={{background:'rgba(255,255,255,0.15)',borderRadius:10,padding:'8px 10px',textAlign:'center'}}><div style={{fontSize:20,fontWeight:800,color:x.w?'#fbbf24':'#fff'}}>{x.v}</div><div style={{fontSize:9,color:'rgba(255,255,255,0.65)',fontWeight:600}}>{x.l}</div></div>)}</div></div>
+{alertas.length===0?<div style={{...C.card,textAlign:'center',padding:32,background:'#10b98110',border:'1px solid #10b98130'}}><div style={{fontSize:40,marginBottom:8}}>✅</div><div style={{fontWeight:800,color:'#34d399',fontSize:15}}>¡Todo al día!</div></div>:<div><div style={{fontSize:11,fontWeight:700,color:'var(--t3)',marginBottom:8,textTransform:'uppercase',letterSpacing:'0.5px'}}>Alertas activas</div>{alertas.map((a,i)=><div key={i} onClick={()=>irA(a.ir)} style={{...C.al(a.c),cursor:'pointer',borderRadius:12}}><span style={{fontSize:20}}>{a.i}</span><div style={{flex:1}}><div style={{fontWeight:700,fontSize:13,color:a.c}}>{a.t}</div><div style={{fontSize:11,color:'var(--t3)',marginTop:1,fontStyle:'italic'}}>{a.sub}</div></div><span style={{color:'var(--t3)',fontSize:14,alignSelf:'center'}}>›</span></div>)}</div>}
+<div style={{fontSize:11,fontWeight:700,color:'var(--t3)',marginBottom:8,marginTop:4,textTransform:'uppercase',letterSpacing:'0.5px'}}>Checklist del mes — SFG cap.5</div><div style={C.card}>{['📋 Revisar informes con cada superintendente de grupo','⭐ Salir con cada precursor regular al menos 1 vez','🤝 Acompañar a ancianos y siervos al campo','👥 Visitar todos los grupos de predicación','💬 Animar a publicadores con disminución','📊 Analizar tarjetas de registro'].map((r,i,a)=><div key={i} style={{fontSize:12,color:'var(--t2)',padding:'7px 0',borderBottom:i<a.length-1?'1px solid var(--line)':''}}>{r}</div>)}</div></div>;}
+
+function Grupos({data,setData}){const [modal,setModal]=useState(null);const grupos=data.grupos||[];const pub=data.pubs||[];const setG=v=>setData(d=>({...d,grupos:v}));
+const genTexto=()=>{const f=new Date().toLocaleDateString('es',{day:'numeric',month:'long',year:'numeric'});let t=`GRUPOS DE PREDICACIÓN — ${f}\nCongregación Pulianas - La Joya\n${'='.repeat(45)}\n\n`;grupos.forEach(g=>{const m=pub.filter(p=>p.g===g.codigo);t+=`${g.nombre.toUpperCase()}\nSuperintendente: ${g.sup}\nMiembros: ${m.length} publicadores\nÚltima visita: ${fd(g.visita)}\nTarjetas: ${g.tarjeta?'✅ Revisadas':'⚠️ Pendientes'}\n`;if(g.necesidades)t+=`Necesidades: ${g.necesidades}\n`;if(g.notas)t+=`Notas: ${g.notas}\n`;t+=`${'─'.repeat(35)}\n\n`;});return t;};
+const genHTML=()=>{let h='<h1>Grupos de Predicación</h1>';grupos.forEach(g=>{const m=pub.filter(p=>p.g===g.codigo);h+=`<h2>${g.nombre}</h2><ul><li><strong>Superintendente:</strong> ${g.sup}</li><li><strong>Miembros:</strong> ${m.length}</li><li><strong>Última visita:</strong> ${fd(g.visita)}</li><li><strong>Tarjetas:</strong> ${g.tarjeta?'✅ Revisadas':'⚠️ Pendientes'}</li>${g.necesidades?`<li><strong>Necesidades:</strong> ${g.necesidades}</li>`:''}${g.notas?`<li><strong>Notas:</strong> ${g.notas}</li>`:''}</ul>`;});return h;};
+return <div className="in"><div style={{display:'flex',gap:10,alignItems:'center',marginBottom:12}}><div style={{flex:1}}><div style={{fontSize:20,fontWeight:800,color:'var(--t1)'}}>Grupos de Predicación</div><div style={{fontSize:12,color:'var(--t3)'}}>Visitas, tarjetas y necesidades</div></div></div>
+<div style={{marginBottom:12}}><BotonesCompartir titulo="Grupos de Predicación" texto={genTexto()} html={genHTML()} small/></div>
+<Tip seccion="grupos"/>
+{grupos.map(g=>{const m=pub.filter(p=>p.g===g.codigo);const dias=dd(g.visita);const cv=dias===null?{c:'var(--red)',l:'Sin visitar'}:dias>30?{c:'var(--amber)',l:`${dias}d ⚠️`}:{c:'var(--green)',l:`${dias}d ✓`};return <div key={g.id} style={C.card}><div style={{display:'flex',gap:10,alignItems:'flex-start',marginBottom:10}}><div style={{flex:1}}><div style={{fontWeight:800,fontSize:14,color:'var(--t1)'}}>{g.nombre}</div><div style={{fontSize:11,color:'var(--t3)'}}>Sup: {g.sup} · {m.length} publics</div></div><button onClick={()=>setModal({...g})} style={C.sm('var(--row)','var(--t2)')}>✏️ Editar</button></div>
+<div style={{display:'flex',gap:8,flexWrap:'wrap',alignItems:'center',marginBottom:8}}><span style={C.badge(cv.c)}>📅 {g.visita?fd(g.visita):'Sin visitar'} ({cv.l})</span><button onClick={()=>setG(grupos.map(x=>x.id===g.id?{...x,tarjeta:!x.tarjeta}:x))} style={{...C.sm(g.tarjeta?'#10b98122':'var(--row)',g.tarjeta?'#34d399':'var(--t3)'),border:`1px solid ${g.tarjeta?'#10b98140':'var(--line)'}`}}>{g.tarjeta?'✅ Tarjetas revisadas':'📋 Tarjetas pendientes'}</button></div>
+{g.necesidades&&<div style={{background:'var(--row)',borderRadius:8,padding:'8px 10px',marginBottom:6}}><div style={{fontSize:10,fontWeight:700,color:'var(--t3)',marginBottom:2}}>NECESIDADES</div><div style={{fontSize:12,color:'var(--t2)'}}>{g.necesidades}</div></div>}
+{g.notas&&<div style={{background:'var(--row)',borderRadius:8,padding:'8px 10px'}}><div style={{fontSize:10,fontWeight:700,color:'var(--t3)',marginBottom:2}}>NOTAS DE VISITA</div><div style={{fontSize:12,color:'var(--t2)'}}>{g.notas}</div></div>}</div>;})}
+{modal&&<Modal title={`Editar — ${modal.nombre}`} onClose={()=>setModal(null)}><div style={{...C.row,marginBottom:10}}><label style={C.lbl}>Última visita</label><input type="date" style={C.inp} value={modal.visita||''} onChange={e=>setModal({...modal,visita:e.target.value})}/></div><div style={{...C.row,marginBottom:10}}><label style={C.lbl}>Necesidades detectadas</label><textarea style={C.ta} placeholder="Publicadores sin actividad, áreas sin cubrir..." value={modal.necesidades||''} onChange={e=>setModal({...modal,necesidades:e.target.value})}/></div><div style={{...C.row,marginBottom:16}}><label style={C.lbl}>Notas de visita / conversación con el superintendente</label><textarea style={C.ta} placeholder="Puntos tratados, acuerdos..." value={modal.notas||''} onChange={e=>setModal({...modal,notas:e.target.value})}/></div><div style={{display:'flex',gap:8}}><button style={C.btn('var(--blue)')} onClick={()=>{setG(grupos.map(g=>g.id===modal.id?modal:g));setModal(null);}}>Guardar</button><button style={C.ghost('var(--t3)')} onClick={()=>setModal(null)}>Cancelar</button></div></Modal>}</div>;}
+
+function Ministerio({data,setData}){const [modal,setModal]=useState(null);const [histModal,setHistModal]=useState(null);const pub=data.pubs||[];const setPub=v=>setData(d=>({...d,pubs:v}));
+const ancs=pub.filter(p=>p.r?.includes('ANC'));const sms=pub.filter(p=>p.r?.includes('SM')&&!p.r?.includes('ANC'));const prs=pub.filter(p=>p.r?.includes('PR'));
+const ultima=p=>p.salidas?.length?p.salidas[p.salidas.length-1]:null;const diasU=p=>{const u=ultima(p);return u?dd(u):null;};
+const reg=(id,fecha)=>setPub(pub.map(p=>p.id===id?{...p,salidas:[...(p.salidas||[]),fecha].sort()}:p));
+const quitarSalida=(pid,fecha)=>setPub(pub.map(p=>p.id===pid?{...p,salidas:(p.salidas||[]).filter(s=>s!==fecha)}:p));
+const genTexto=(lista,titulo)=>{const f=new Date().toLocaleDateString('es',{day:'numeric',month:'long',year:'numeric'});let t=`${titulo.toUpperCase()} — ${f}\nCongregación Pulianas - La Joya\n${'='.repeat(45)}\n\n`;lista.forEach(p=>{const d=diasU(p);t+=`${p.n}\n  Última salida: ${ultima(p)?fd(ultima(p)):'Sin registrar'} ${d!==null?`(hace ${d} días)`:''}\n  Total salidas: ${(p.salidas||[]).length}\n\n`;});return t;};
+const genHTML=(lista,titulo)=>{let h=`<h1>${titulo}</h1>`;lista.forEach(p=>{const d=diasU(p);const c=d===null?'#dc2626':d>30?'#d97706':'#059669';h+=`<p><strong>${p.n}</strong> — <span style="color:${c}">${ultima(p)?fd(ultima(p))+` (${d}d)`:'Sin registrar ⚠️'}</span></p>`;});return h;};
+function Seccion({lista,titulo,color,limite}){const [abierto,setAbierto]=useState(true);const pendientes=lista.filter(p=>diasU(p)===null||diasU(p)>(limite||30));
+return <div style={{marginBottom:10}}><button onClick={()=>setAbierto(!abierto)} style={{width:'100%',background:'var(--row)',border:`1px solid ${color}25`,borderRadius:11,padding:'11px 14px',display:'flex',gap:8,cursor:'pointer',color:'var(--t1)',alignItems:'center'}}><div style={{width:8,height:8,borderRadius:'50%',background:color,flexShrink:0}}/><span style={{fontWeight:700,fontSize:13,flex:1,textAlign:'left'}}>{titulo} <span style={{fontWeight:400,color:'var(--t3)'}}>({lista.length})</span></span>{pendientes.length>0&&<span style={C.badge(color)}>{pendientes.length} pend.</span>}<span style={{color:'var(--t3)',fontSize:11,transform:abierto?'rotate(180deg)':'none',transition:'transform 0.2s'}}>▼</span></button>
+{abierto&&<div className="in" style={{marginTop:4}}><div style={{...C.card,marginBottom:8,padding:'10px 14px'}}><BotonesCompartir titulo={titulo} texto={genTexto(lista,titulo)} html={genHTML(lista,titulo)} small/></div>
+{lista.map(p=>{const d=diasU(p);const c=d===null?'var(--red)':d>(limite||30)?'var(--amber)':d>14?'var(--blue)':'var(--green)';return <div key={p.id} style={{...C.card,padding:'12px 14px',display:'flex',gap:10,alignItems:'center'}}><div style={{width:32,height:32,borderRadius:9,background:c+'20',display:'flex',alignItems:'center',justifyContent:'center',fontSize:13,fontWeight:800,color:c,flexShrink:0}}>{p.n.charAt(0)}</div><div style={{flex:1,minWidth:0}}><div style={{fontWeight:700,fontSize:13,color:'var(--t1)',overflow:'hidden',textOverflow:'ellipsis',whiteSpace:'nowrap'}}>{p.n}</div><div style={{fontSize:11,color:c,fontWeight:600,marginTop:1}}>{d===null?'⚠️ Sin salida registrada':d>(limite||30)?`⚠️ Hace ${d} días`:`✓ Hace ${d} días`}</div></div><div style={{display:'flex',gap:5,flexShrink:0}}>{(p.salidas?.length>0)&&<button onClick={()=>setHistModal(p)} style={C.sm('var(--row)','var(--t2)')}>📋 {p.salidas.length}</button>}<button onClick={()=>setModal({id:p.id,nombre:p.n,fecha:hoy()})} style={C.sm('var(--blue)')}>+ Salida</button></div></div>;})}
+</div>}</div>;}
+const [form,setForm]=useState({fecha:hoy(),hora:'09:00',tipo:'Predicación casa en casa',conductor:'',participantes:''});
+const salidas=data.salidas||[];const setSalidas=v=>setData(d=>({...d,salidas:v}));
+const addSalida=()=>{if(!form.conductor.trim())return;setSalidas([...salidas,{id:uid(),...form,participantes:form.participantes.split(',').map(x=>x.trim()).filter(Boolean)}]);setForm({fecha:hoy(),hora:'09:00',tipo:'Predicación casa en casa',conductor:'',participantes:''});};
+const genSalidasTexto=()=>{const f=new Date().toLocaleDateString('es',{day:'numeric',month:'long',year:'numeric'});let t=`SALIDAS AL MINISTERIO — ${f}\nCongregación Pulianas - La Joya\n${'='.repeat(45)}\n\n`;[...salidas].reverse().forEach(s=>{t+=`${fd(s.fecha)} ${s.hora} — ${s.tipo}\nConductor: ${s.conductor}\n`;if(s.participantes?.length)t+=`Participantes: ${s.participantes.join(', ')}\n`;t+='\n';});return t;};
+const genSalidasHTML=()=>{let h='<h1>Salidas al Ministerio</h1>';[...salidas].reverse().forEach(s=>{h+=`<p><strong>${fd(s.fecha)} ${s.hora}</strong> — ${s.tipo}<br>Conductor: ${s.conductor}${s.participantes?.length?`<br>Participantes: ${s.participantes.join(', ')}`:''}`;});return h;};
+return <div className="in"><div style={{fontSize:20,fontWeight:800,color:'var(--t1)',marginBottom:2}}>Salidas al Ministerio</div><div style={{fontSize:12,color:'var(--t3)',marginBottom:14}}>Acompañamiento · Registro personal</div>
+<Tip seccion="ministerio"/>
+<Seccion lista={ancs} titulo="Ancianos (ANC)" color="var(--amber)" limite={45}/>
+<Seccion lista={sms} titulo="Siervos Ministeriales (SM)" color="var(--purple)" limite={45}/>
+<Seccion lista={prs} titulo="Precursores Regulares (PR)" color="var(--green)" limite={30}/>
+<div style={{fontSize:11,fontWeight:700,color:'var(--t3)',marginBottom:8,marginTop:4,textTransform:'uppercase',letterSpacing:'0.5px'}}>Registrar salida general</div>
+<div style={C.card}><div style={C.g2}><div style={C.row}><label style={C.lbl}>Fecha</label><input type="date" style={C.inp} value={form.fecha} onChange={e=>setForm({...form,fecha:e.target.value})}/></div><div style={C.row}><label style={C.lbl}>Hora</label><input type="time" style={C.inp} value={form.hora} onChange={e=>setForm({...form,hora:e.target.value})}/></div></div>
+<div style={{...C.row,marginTop:8}}><label style={C.lbl}>Tipo</label><select style={C.sel} value={form.tipo} onChange={e=>setForm({...form,tipo:e.target.value})}>{['Predicación casa en casa','Testimonio informal','Cartas','Llamadas telefónicas','Predicación en línea','Revisitas','Estudios bíblicos'].map(t=><option key={t}>{t}</option>)}</select></div>
+<div style={{...C.row,marginTop:8}}><label style={C.lbl}>Conductor</label><input style={C.inp} value={form.conductor} onChange={e=>setForm({...form,conductor:e.target.value})}/></div>
+<div style={{...C.row,margin:'8px 0 12px'}}><label style={C.lbl}>Participantes (separar con comas)</label><input style={C.inp} placeholder="Juan, María..." value={form.participantes} onChange={e=>setForm({...form,participantes:e.target.value})}/></div>
+<button style={C.btn('var(--green)')} onClick={addSalida}>+ Registrar</button>
+{salidas.length>0&&<div style={{marginTop:12}}><div style={{display:'flex',gap:8,alignItems:'center',marginBottom:8}}><div style={{fontSize:11,fontWeight:700,color:'var(--t3)',flex:1,textTransform:'uppercase'}}>Últimas salidas</div><BotonesCompartir titulo="Salidas al Ministerio" texto={genSalidasTexto()} html={genSalidasHTML()} small/></div>{[...salidas].reverse().slice(0,5).map(s=><div key={s.id} style={{display:'flex',gap:8,padding:'8px 0',borderBottom:'1px solid var(--line)',alignItems:'center'}}><div style={{flex:1}}><div style={{fontSize:13,fontWeight:700,color:'var(--t1)'}}>{s.tipo}</div><div style={{fontSize:11,color:'var(--t3)'}}>{fd(s.fecha)} · {s.conductor}</div></div><button style={C.sm('#ef444420','var(--red)')} onClick={()=>setSalidas(salidas.filter(x=>x.id!==s.id))}>✕</button></div>)}</div>}</div>
+{modal&&<Modal title={`+ Salida con ${modal.nombre}`} onClose={()=>setModal(null)}><div style={C.row}><label style={C.lbl}>Fecha</label><input type="date" style={{...C.inp,marginBottom:14}} value={modal.fecha} onChange={e=>setModal({...modal,fecha:e.target.value})}/></div><div style={{display:'flex',gap:8}}><button style={C.btn('var(--green)')} onClick={()=>{reg(modal.id,modal.fecha);setModal(null);}}>✓ Guardar</button><button style={C.ghost('var(--t3)')} onClick={()=>setModal(null)}>Cancelar</button></div></Modal>}
+{histModal&&<Modal title={`Historial — ${histModal.n}`} onClose={()=>setHistModal(null)}>{(histModal.salidas||[]).length===0?<div style={C.empty}>Sin salidas registradas</div>:[...(histModal.salidas||[])].reverse().map((f,i)=><div key={i} style={{display:'flex',justifyContent:'space-between',alignItems:'center',padding:'8px 0',borderBottom:'1px solid var(--line)'}}><span style={{fontSize:13,color:'var(--t1)'}}>{fd(f)}</span><button onClick={()=>{quitarSalida(histModal.id,f);setHistModal({...histModal,salidas:histModal.salidas.filter(s=>s!==f)});}} style={C.sm('#ef444420','var(--red)')}>Quitar</button></div>)}<div style={{marginTop:14}}><BotonesCompartir titulo={`Salidas con ${histModal.n}`} texto={`SALIDAS CON ${histModal.n.toUpperCase()}\n\n${(histModal.salidas||[]).map(f=>`• ${fd(f)}`).join('\n')||'Sin salidas registradas'}`}/></div></Modal>}
+</div>;}
+
+function Auxiliares({data,setData}){const pub=data.pubs||[];const setPub=v=>setData(d=>({...d,pubs:v}));const aux=pub.filter(p=>p.aux);const prs=pub.filter(p=>p.r?.includes('PR'));const [busq,setBusq]=useState('');
+const toggle=id=>setPub(pub.map(p=>p.id===id?{...p,aux:!p.aux}:p));
+const f=new Date().toLocaleDateString('es',{day:'numeric',month:'long',year:'numeric'});
+const genTexto=()=>{let t=`PRECURSORES AUXILIARES — ${f}\nCongregación Pulianas - La Joya\n${'='.repeat(45)}\n\n`;if(aux.length===0){t+='Ninguno marcado este mes\n';}else aux.forEach((p,i)=>t+=`${i+1}. ${p.n} (${p.g})\n`);t+=`\nTotal: ${aux.length} auxiliar(es)\nPrecursores regulares: ${prs.length}\n`;return t;};
+const genHTML=()=>{let h=`<h1>Precursores Auxiliares</h1><p>Mes actual — ${f}</p>`;if(aux.length===0)h+='<p>Ninguno marcado este mes</p>';else{h+='<ul>';aux.forEach(p=>h+=`<li>${p.n} — ${p.g}</li>`);h+='</ul>';}h+=`<p><strong>Total:</strong> ${aux.length} auxiliar(es)</p>`;return h;};
+const todos=[...prs,...pub.filter(p=>!p.r?.includes('PR')&&!p.r?.includes('PNB'))].filter(p=>busq===''||p.n.toLowerCase().includes(busq.toLowerCase()));
+return <div className="in"><div style={{fontSize:20,fontWeight:800,color:'var(--t1)',marginBottom:2}}>Auxiliares del Mes</div><div style={{fontSize:12,color:'var(--t3)',marginBottom:14}}>Marca quiénes hacen el precursorado auxiliar</div>
+<Tip seccion="auxiliares"/>
+<div style={{...C.card,background:'#14b8a618',border:'1px solid #14b8a635'}}><div style={{display:'flex',gap:10,alignItems:'center',marginBottom:12}}><div><div style={{fontWeight:800,fontSize:15,color:'#2dd4bf'}}>🌟 {aux.length} auxiliar(es) marcado(s)</div><div style={{fontSize:11,color:'var(--t3)'}}>{prs.length} precursores regulares</div></div></div>
+<BotonesCompartir titulo="Auxiliares del mes" texto={genTexto()} html={genHTML()}/>
+{aux.length>0&&<div style={{marginTop:12,borderTop:'1px solid var(--line)',paddingTop:10}}>{aux.map(p=><div key={p.id} style={{display:'flex',justifyContent:'space-between',alignItems:'center',padding:'6px 0',borderBottom:'1px solid var(--line)'}}><div><div style={{fontSize:13,fontWeight:700,color:'var(--t1)'}}>{p.n}</div><div style={{fontSize:11,color:'var(--t3)'}}>{p.g}</div></div><button onClick={()=>toggle(p.id)} style={C.sm('#ef444418','var(--red)')}>Quitar</button></div>)}</div>}</div>
+<div style={{fontSize:11,fontWeight:700,color:'var(--t3)',marginBottom:8,textTransform:'uppercase',letterSpacing:'0.5px'}}>Marcar como auxiliar</div>
+<input style={{...C.inp,marginBottom:10}} placeholder="🔍 Buscar publicador..." value={busq} onChange={e=>setBusq(e.target.value)}/>
+{todos.map(p=><div key={p.id} style={{...C.card,padding:'11px 14px',display:'flex',gap:10,alignItems:'center'}}><div style={{flex:1,minWidth:0}}><div style={{fontSize:13,fontWeight:700,color:'var(--t1)',overflow:'hidden',textOverflow:'ellipsis',whiteSpace:'nowrap'}}>{p.n}</div><div style={{display:'flex',gap:4,marginTop:3,flexWrap:'wrap'}}>{(p.r||[]).map(r=><Tag key={r} r={r}/>)}{p.aux&&<span style={C.chip('#14b8a622','#2dd4bf')}>🌟 Auxiliar</span>}</div></div><button onClick={()=>toggle(p.id)} style={{background:p.aux?'#14b8a622':'var(--row)',border:`1px solid ${p.aux?'var(--teal)':'var(--line)'}`,borderRadius:8,padding:'6px 10px',cursor:'pointer',color:p.aux?'#2dd4bf':'var(--t3)',fontSize:16,flexShrink:0}}>{p.aux?'🌟':'☆'}</button></div>)}</div>;}function Calendario({data,setData}){const [mes,setMes]=useState(new Date().getMonth());const [anio,setAnio]=useState(new Date().getFullYear());const [modal,setModal]=useState(null);const [form,setForm]=useState({fecha:hoy(),hora:'09:00',tipo:'reunion_servicio',titulo:'',director:'',nota:'',especial:false});
+const evs=data.eventos||[];const setEvs=v=>setData(d=>({...d,eventos:v}));
+const TIPOS={reunion_servicio:{l:'Reunión servicio',c:'#3b82f6',i:'📋'},salida_especial:{l:'Salida especial',c:'#10b981',i:'⭐'},visita_grupo:{l:'Visita grupo',c:'#14b8a6',i:'👥'},campana:{l:'Campaña',c:'#8b5cf6',i:'📣'},otro:{l:'Otro',c:'#64748b',i:'📌'}};
+const kd=dia=>`${anio}-${String(mes+1).padStart(2,'0')}-${String(dia).padStart(2,'0')}`;
+const evsDia=dia=>evs.filter(e=>e.fecha===kd(dia));
+const primerDia=new Date(anio,mes,1).getDay();const diasMes=new Date(anio,mes+1,0).getDate();
+const celdas=[...Array(primerDia).fill(null),...Array.from({length:diasMes},(_,i)=>i+1)];
+const todayStr=hoy();
+const evMes=evs.filter(e=>{const d=new Date(e.fecha+'T12:00:00');return d.getFullYear()===anio&&d.getMonth()===mes;}).sort((a,b)=>a.fecha.localeCompare(b.fecha));
+const guardar=()=>{if(!form.titulo.trim()&&!form.director.trim())return;setEvs([...evs,{id:uid(),...form}]);if(modal?.tipo==='dia'){setModal({...modal,evs:[...modal.evs,{id:'x',...form}]});}else setModal(null);setForm({...form,titulo:'',director:'',nota:'',especial:false});};
+const del=id=>{setEvs(evs.filter(e=>e.id!==id));if(modal)setModal({...modal,evs:(modal.evs||[]).filter(e=>e.id!==id)});};
+const abrirDia=dia=>{const f=kd(dia);setForm(v=>({...v,fecha:f}));setModal({tipo:'dia',dia,fecha:f,evs:evsDia(dia),fest:fest(f)});};
+const genTexto=()=>{const f=new Date().toLocaleDateString('es',{day:'numeric',month:'long',year:'numeric'});let t=`CALENDARIO — ${MESES[mes]} ${anio}\nGenerado el ${f}\n${'='.repeat(45)}\n\n`;evMes.forEach(ev=>{const t2=TIPOS[ev.tipo]||TIPOS.otro;t+=`${fd(ev.fecha)} — ${ev.titulo||t2.l}\n`;if(ev.director)t+=`  Quién dirige: ${ev.director}\n`;if(ev.nota)t+=`  Nota: ${ev.nota}\n`;t+='\n';});if(evMes.length===0)t+='No hay eventos este mes.\n';return t;};
+const genHTML=()=>{let h=`<h1>Calendario — ${MESES[mes]} ${anio}</h1>`;evMes.forEach(ev=>{const t=TIPOS[ev.tipo]||TIPOS.otro;h+=`<p><strong>${t.i} ${fd(ev.fecha)}</strong> — ${ev.titulo||t.l}${ev.director?`<br>👤 ${ev.director}`:''}${ev.nota?`<br>💬 ${ev.nota}`:''}</p>`;});if(evMes.length===0)h+='<p>No hay eventos este mes.</p>';return h;};
+return <div className="in">
+<div style={{display:'flex',gap:8,alignItems:'center',marginBottom:4}}><div style={{flex:1,fontSize:20,fontWeight:800,color:'var(--t1)'}}>{MESES[mes]} {anio}</div><button onClick={()=>{const p=mes===0?[11,anio-1]:[mes-1,anio];setMes(p[0]);setAnio(p[1]);}} style={C.sm('var(--row)','var(--t2)')}>‹</button><button onClick={()=>{const n=mes===11?[0,anio+1]:[mes+1,anio];setMes(n[0]);setAnio(n[1]);}} style={C.sm('var(--row)','var(--t2)')}>›</button><button onClick={()=>setModal({tipo:'add',evs:[]})} style={C.sm('var(--blue)')}>+ Evento</button></div>
+<div style={{fontSize:11,color:'var(--t3)',marginBottom:10}}>🎉 Festivos en rojo · Toca un día para ver detalles</div>
+<div style={{marginBottom:10}}><BotonesCompartir titulo={`Calendario ${MESES[mes]} ${anio}`} texto={genTexto()} html={genHTML()} small/></div>
+<div style={C.card}><div style={{display:'grid',gridTemplateColumns:'repeat(7,1fr)',gap:1,marginBottom:6}}>{DIAS.map(d=><div key={d} style={{textAlign:'center',fontSize:10,fontWeight:700,color:'var(--t3)'}}>{d}</div>)}</div>
+<div style={{display:'grid',gridTemplateColumns:'repeat(7,1fr)',gap:3}}>{celdas.map((dia,i)=>{if(!dia)return<div key={i}/>;const k=kd(dia);const es=evsDia(dia);const esHoy=k===todayStr;const f2=fest(k);const futuro=new Date(anio,mes,dia)>new Date();const tieneSalida=data.salidas?.some(s=>s.fecha===k);return <div key={i} onClick={()=>abrirDia(dia)} style={{minHeight:46,background:esHoy?'#1d4ed820':f2?'#ef444412':futuro&&!es.length?'rgba(255,255,255,0.02)':'var(--row)',borderRadius:8,padding:'4px',cursor:'pointer',border:esHoy?'2px solid var(--blue)':f2?'1px solid #ef444435':'1px solid transparent',position:'relative'}}><div style={{fontSize:11,fontWeight:esHoy?800:600,color:esHoy?'#60a5fa':f2?'#f87171':'var(--t1)'}}>{dia}</div>{f2&&<div style={{fontSize:7,color:'#f87171',lineHeight:1}}>🎉</div>}{tieneSalida&&<div style={{width:5,height:5,borderRadius:'50%',background:'var(--green)',position:'absolute',top:3,right:3}}/>}{es.slice(0,1).map(ev=><div key={ev.id} style={{fontSize:8,background:(TIPOS[ev.tipo]?.c||'#64748b')+'28',color:TIPOS[ev.tipo]?.c||'#64748b',borderRadius:3,padding:'1px 3px',fontWeight:700,overflow:'hidden',textOverflow:'ellipsis',whiteSpace:'nowrap'}}>{TIPOS[ev.tipo]?.i} {ev.titulo?.slice(0,6)||''}</div>)}{futuro&&!es.length&&!f2&&<div style={{position:'absolute',inset:0,borderRadius:8,border:'1px dashed rgba(255,255,255,0.07)'}}/>}</div>;})}
+</div></div>
+{evMes.length>0&&<div style={C.card}><div style={{fontWeight:800,fontSize:13,color:'var(--t1)',marginBottom:10}}>Eventos de {MESES[mes]}</div>{evMes.map(ev=>{const t=TIPOS[ev.tipo]||TIPOS.otro;const f2=fest(ev.fecha);return<div key={ev.id} style={{display:'flex',gap:10,padding:'9px 0',borderBottom:'1px solid var(--line)',alignItems:'flex-start'}}><div style={{minWidth:38,textAlign:'center',background:t.c+'20',borderRadius:9,padding:'5px 3px',flexShrink:0}}><div style={{fontSize:15}}>{t.i}</div><div style={{fontSize:9,fontWeight:800,color:t.c}}>{new Date(ev.fecha+'T12:00:00').getDate()}</div></div><div style={{flex:1}}><div style={{fontWeight:700,fontSize:13,color:'var(--t1)'}}>{ev.titulo||t.l}</div>{f2&&<div style={{fontSize:10,color:'#f87171'}}>🎉 {f2.n}</div>}{ev.director&&<div style={{fontSize:11,color:'var(--t3)'}}>👤 {ev.director}</div>}{ev.nota&&<div style={{fontSize:11,color:'var(--t3)',fontStyle:'italic'}}>💬 {ev.nota}</div>}</div><div style={{display:'flex',flexDirection:'column',gap:4,flexShrink:0}}><button style={C.sm('var(--blue)')} onClick={()=>addCal(ev.titulo||t.l,ev.fecha,ev.hora||'09:00',ev.nota||'')} title="Añadir a calendario">📆</button><button style={C.sm('#ef444418','var(--red)')} onClick={()=>del(ev.id)}>✕</button></div></div>;})}
+</div>}
+{modal?.tipo==='dia'&&<Modal title={`${modal.dia} de ${MESES[mes]}`} onClose={()=>setModal(null)}>{modal.fest&&<div style={{...C.al('#ef4444'),borderRadius:11,marginBottom:12}}><span style={{fontSize:18}}>🎉</span><div><div style={{fontWeight:800,color:'#f87171'}}>{modal.fest.n}</div><div style={{fontSize:11,color:'var(--t3)'}}>Día festivo — ideal para salida especial</div></div></div>}{modal.evs.length>0&&<div style={{marginBottom:12}}>{modal.evs.map(ev=>{const t=TIPOS[ev.tipo]||TIPOS.otro;return<div key={ev.id} style={{background:'var(--row)',borderRadius:9,padding:'9px 12px',marginBottom:6,display:'flex',gap:8,alignItems:'center'}}><span style={{fontSize:16}}>{t.i}</span><div style={{flex:1,fontSize:12,fontWeight:700}}>{ev.titulo||t.l}</div><button style={C.sm('var(--blue)')} onClick={()=>addCal(ev.titulo||t.l,modal.fecha,ev.hora||'09:00','')}>📆</button><button style={C.sm('#ef444418','var(--red)')} onClick={()=>del(ev.id)}>✕</button></div>;})}
+</div>}
+<div style={{fontSize:11,fontWeight:700,color:'var(--t3)',marginBottom:8,textTransform:'uppercase'}}>Agregar evento este día</div>
+<div style={C.row}><label style={C.lbl}>Tipo</label><select style={{...C.sel,marginBottom:8}} value={form.tipo} onChange={e=>setForm({...form,tipo:e.target.value})}>{Object.entries(TIPOS).map(([k,v])=><option key={k} value={k}>{v.i} {v.l}</option>)}</select></div>
+<div style={C.row}><label style={C.lbl}>Título</label><input style={{...C.inp,marginBottom:8}} value={form.titulo} onChange={e=>setForm({...form,titulo:e.target.value})} placeholder="Descripción..."/></div>
+<div style={C.g2}><div style={C.row}><label style={C.lbl}>Hora</label><input type="time" style={C.inp} value={form.hora} onChange={e=>setForm({...form,hora:e.target.value})}/></div><div style={C.row}><label style={C.lbl}>Quién dirige</label><input style={C.inp} value={form.director} onChange={e=>setForm({...form,director:e.target.value})}/></div></div>
+<div style={{...C.row,margin:'8px 0 12px'}}><label style={C.lbl}>Nota</label><input style={C.inp} value={form.nota} onChange={e=>setForm({...form,nota:e.target.value})} placeholder="Observación..."/></div>
+<label style={{display:'flex',gap:8,alignItems:'center',marginBottom:14,fontSize:12,cursor:'pointer'}}><input type="checkbox" checked={form.especial} onChange={e=>setForm({...form,especial:e.target.checked})}/><span style={{color:'var(--t2)'}}>Salida especial</span></label>
+<div style={{display:'flex',gap:8,flexWrap:'wrap'}}><button style={C.btn('var(--blue)')} onClick={guardar}>Guardar</button><button style={C.btn('var(--green)')} onClick={()=>{guardar();setTimeout(()=>addCal(form.titulo||'Evento',modal.fecha,form.hora,''),200);}}>💾+📆 Guardar y añadir a Cal.</button><button style={C.ghost('var(--t3)')} onClick={()=>setModal(null)}>Cerrar</button></div></Modal>}
+{modal?.tipo==='add'&&<Modal title="Nuevo evento" onClose={()=>setModal(null)}>
+<div style={C.g2}><div style={C.row}><label style={C.lbl}>Fecha</label><input type="date" style={C.inp} value={form.fecha} onChange={e=>setForm({...form,fecha:e.target.value})}/></div><div style={C.row}><label style={C.lbl}>Hora</label><input type="time" style={C.inp} value={form.hora} onChange={e=>setForm({...form,hora:e.target.value})}/></div></div>
+<div style={{...C.row,marginTop:8}}><label style={C.lbl}>Tipo</label><select style={C.sel} value={form.tipo} onChange={e=>setForm({...form,tipo:e.target.value})}>{Object.entries(TIPOS).map(([k,v])=><option key={k} value={k}>{v.i} {v.l}</option>)}</select></div>
+<div style={{...C.row,margin:'8px 0'}}><label style={C.lbl}>Título</label><input style={C.inp} value={form.titulo} onChange={e=>setForm({...form,titulo:e.target.value})} placeholder="Descripción..."/></div>
+<div style={C.g2}><div style={C.row}><label style={C.lbl}>Quién dirige</label><input style={C.inp} value={form.director} onChange={e=>setForm({...form,director:e.target.value})}/></div><div style={C.row}><label style={C.lbl}>Nota</label><input style={C.inp} value={form.nota} onChange={e=>setForm({...form,nota:e.target.value})}/></div></div>
+<label style={{display:'flex',gap:8,alignItems:'center',margin:'10px 0 14px',fontSize:12,cursor:'pointer'}}><input type="checkbox" checked={form.especial} onChange={e=>setForm({...form,especial:e.target.checked})}/><span style={{color:'var(--t2)'}}>Salida especial</span></label>
+<div style={{display:'flex',gap:8,flexWrap:'wrap'}}><button style={C.btn('var(--blue)')} onClick={()=>{guardar();setModal(null);}}>Guardar</button><button style={C.btn('var(--green)')} onClick={()=>{guardar();setTimeout(()=>addCal(form.titulo||'Evento',form.fecha,form.hora,''),200);setModal(null);}}>💾+📆 Guardar y añadir a Cal.</button><button style={C.ghost('var(--t3)')} onClick={()=>setModal(null)}>Cancelar</button></div></Modal>}
+</div>;}
+
+function Estrategia({data,setData}){const [mes,setMes]=useState(new Date().getMonth());const [anio,setAnio]=useState(new Date().getFullYear());const key=mk(anio,mes);const est=(data.estrategia||{})[key]||{necesidades:'',animo:'',oportunidades:'',futuros:'',metas:''};const set=v=>setData(d=>({...d,estrategia:{...d.estrategia,[key]:v}}));
+const campos=[{k:'necesidades',l:'🔍 Necesidades detectadas',p:'¿Qué áreas necesitan atención?'},{k:'animo',l:'💙 Publicadores que necesitan ánimo',p:'Nombres y situación...'},{k:'oportunidades',l:'📣 Oportunidades y campañas',p:'Eventos, fechas especiales...'},{k:'futuros',l:'🌟 Posibles auxiliares futuros',p:'Publicadores con potencial...'},{k:'metas',l:'🎯 Metas del mes',p:'Lo que quieres lograr...'}];
+const genTexto=()=>{const f=new Date().toLocaleDateString('es',{day:'numeric',month:'long',year:'numeric'});let t=`ESTRATEGIA MENSUAL — ${MESES[mes].toUpperCase()} ${anio}\n${f}\nCongregación Pulianas - La Joya\n${'='.repeat(45)}\n\n`;campos.forEach(c=>{if(est[c.k])t+=`${c.l}\n${est[c.k]}\n\n`;});return t;};
+const genHTML=()=>{let h=`<h1>Estrategia Mensual — ${MESES[mes]} ${anio}</h1>`;campos.forEach(c=>{if(est[c.k])h+=`<h2>${c.l}</h2><p>${est[c.k]}</p>`;});return h;};
+return <div className="in">
+<div style={{display:'flex',gap:8,alignItems:'center',marginBottom:14,flexWrap:'wrap'}}><div style={{flex:1,fontSize:20,fontWeight:800,color:'var(--t1)'}}>Estrategia</div><select style={{...C.sel,width:110}} value={mes} onChange={e=>setMes(Number(e.target.value))}>{MESES.map((m,i)=><option key={i} value={i}>{m}</option>)}</select><input type="number" style={{...C.inp,width:78}} value={anio} min={2020} max={2099} onChange={e=>setAnio(Number(e.target.value})}/></div>
+<div style={{marginBottom:12}}><BotonesCompartir titulo={`Estrategia ${MESES[mes]} ${anio}`} texto={genTexto()} html={genHTML()} small/></div>
+{campos.map(c=><div key={c.k} style={{...C.card,marginBottom:10}}><label style={{...C.lbl,marginBottom:6}}>{c.l}</label><textarea style={C.ta} value={est[c.k]||''} placeholder={c.p} onChange={e=>set({...est,[c.k]:e.target.value})}/></div>)}
+<div style={{fontSize:11,color:'var(--green)',textAlign:'center',fontWeight:700}}>✅ Guardado automáticamente — {MESES[mes]} {anio}</div></div>;}
+
+const TABS=[{id:'inicio',i:'⚡',l:'Inicio'},{id:'grupos',i:'👥',l:'Grupos'},{id:'ministerio',i:'🤝',l:'Ministerio'},{id:'auxiliares',i:'🌟',l:'Auxiliares'},{id:'calendario',i:'📅',l:'Cal.'},{id:'estrategia',i:'🎯',l:'Estrategia'}];
+
+function App(){const [tab,setTab]=useState('inicio');const [data,setData]=useState(load);const timer=useRef(null);
+useEffect(()=>{if(timer.current)clearTimeout(timer.current);timer.current=setTimeout(()=>save(data),500);return()=>{if(timer.current)clearTimeout(timer.current);};},[data]);
+const na=()=>{const pub=data.pubs||[];let n=0;n+=pub.filter(p=>p.r?.includes('PR')&&(!p.salidas?.length||dd(p.salidas[p.salidas.length-1])>30)).length;n+=(data.grupos||[]).filter(g=>!g.visita||dd(g.visita)>30).length;n+=(data.grupos||[]).filter(g=>!g.tarjeta).length;return n;};
+const al=na();const irA=t=>setTab(t);
+const P={inicio:<Inicio data={data} irA={irA}/>,grupos:<Grupos data={data} setData={setData}/>,ministerio:<Ministerio data={data} setData={setData}/>,auxiliares:<Auxiliares data={data} setData={setData}/>,calendario:<Calendario data={data} setData={setData}/>,estrategia:<Estrategia data={data} setData={setData}/>};
+return <div style={{minHeight:'100vh',background:'var(--bg)',maxWidth:600,margin:'0 auto'}}>
+<div style={{height:'env(safe-area-inset-top)',background:'#0f172a'}}/>
+<div style={{background:'#0f172a',borderBottom:'1px solid var(--line)',padding:'12px 16px 10px',position:'sticky',top:0,zIndex:100}}>
+<div style={{display:'flex',alignItems:'center',gap:10}}>
+<div style={{width:32,height:32,borderRadius:9,background:'linear-gradient(135deg,#1d4ed8,#7c3aed)',display:'flex',alignItems:'center',justifyContent:'center',fontSize:15}}>⚙️</div>
+<div><div style={{fontWeight:800,fontSize:14,color:'var(--t1)'}}>Sup. Servicio</div><div style={{fontSize:9,color:'var(--t3)'}}>Pulianas · La Joya · {new Date().toLocaleDateString('es',{day:'numeric',month:'short',year:'numeric'})}</div></div>
+<div style={{flex:1}}/>{al>0&&<div style={{background:'var(--red)',color:'#fff',borderRadius:20,padding:'3px 10px',fontSize:11,fontWeight:800}}>{al}</div>}
+</div></div>
+<div style={{padding:'14px 14px 90px'}}>{P[tab]}</div>
+<div style={{position:'fixed',bottom:0,left:'50%',transform:'translateX(-50%)',width:'100%',maxWidth:600,background:'rgba(15,23,42,0.97)',borderTop:'1px solid var(--line)',backdropFilter:'blur(16px)',paddingBottom:'env(safe-area-inset-bottom)',zIndex:100}}>
+<div style={{display:'flex',padding:'5px 0'}}>{TABS.map(t=><button key={t.id} onClick={()=>setTab(t.id)} style={{flex:1,background:'none',border:'none',cursor:'pointer',padding:'5px 0',display:'flex',flexDirection:'column',alignItems:'center',gap:2}}><div style={{fontSize:18,filter:tab===t.id?'none':'grayscale(1) opacity(0.4)'}}>{t.i}</div><div style={{fontSize:8,fontWeight:700,color:tab===t.id?'#60a5fa':'var(--t3)'}}>{t.l}</div>{tab===t.id&&<div style={{width:14,height:2,borderRadius:2,background:'var(--blue)'}}/>}</button>)}</div>
+</div></div>;}
+
+ReactDOM.createRoot(document.getElementById('root')).render(<App/>);
+</script>
+</body>
+</html>
